@@ -1,5 +1,3 @@
-# Notifications Issued by Edit Orders
-
 _Edit Orders_ issues various notifications to enable site-specific (or other plugins) to seamlessly integrate with _EO_ without modifications.
 
 ## Issued by `edit_orders.php`
