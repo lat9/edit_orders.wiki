@@ -11,6 +11,7 @@ Once you've opened an order for editing, you can edit the customer, billing and/
 2.  Edit the phone number associated with the order as needed.
 3.  Edit the payment method as needed. If you edit the "CC number" associated with the order, _EO_ will sanitize that value in the database, removing portions of the value for PCI compliance.
 4.  To save the changes, click the "update" button.
+![image](https://github.com/lat9/edit_orders/assets/2685585/b2c2e7e8-3a58-4714-b515-8e09e8664069)
 
 ## Add a Product
 To add a product to the order, start by clicking the "Add Products" button near the center of the page and
@@ -23,9 +24,11 @@ To add a product to the order, start by clicking the "Add Products" button near 
     2.  Choose whether to use any configured store specials or sales price for the product or to only use the full product price.
 
 Once you've made your selections, click the "Add now" button.
+![image](https://github.com/lat9/edit_orders/assets/2685585/7affc887-bf11-485a-a1b4-2944d62bbb13)
 
 ## Update Product(s)
 You can update (edit) each product's quantity, name, model, price, one-time charges, tax-rate and product options.  When you're finished, click the "update" button to save your changes.
+![image](https://github.com/lat9/edit_orders/assets/2685585/c697a2c7-5fe0-4c2e-82b6-e8a82d602707)
 
 ## Change Order-Totals
 Price calculations for order-totals are processed by the order-total modules directly and not _Edit Orders_. This helps prevent math errors and ensure consistency. Not all 3rd party order-total modules were written with the capability to be loaded and run against an order from the Zen Cart admin interface.
@@ -49,7 +52,6 @@ To remove an order-total from the active order's calculations:
 2.  Click the "update" button to save the changes.
 
 ### Update an Order-Total
-
 To update an order-total for the active order's calculations:
 
 1.  If you are editing the _Shipping_ order-total (ot_shipping), you can change the shipping-module by selecting the desired module from the drop-down list.
@@ -58,6 +60,8 @@ To update an order-total for the active order's calculations:
 4.  Click the "update" button to save the changes.
 
 **Note:** Prices are displayed with or without tax based upon the _storefront_ settings not the admin settings, in an attempt to emulate the environment in which the order-totals are calculated. Most of the order-total modules are designed to run from the storefront only. Refer to the Zen Cart configuration setting `DISPLAY_PRICE_WITH_TAX`.
+![image](https://github.com/lat9/edit_orders/assets/2685585/a2dbf487-02ac-4d09-b07d-46b44ad9fb7e)
 
 ## Change Status
 To change an order's status and/or add a comment to the order, follow the procedure you use within the built-in _Customers :: Orders_ processing and click the "update" button to apply the changes to the order.
+![image](https://github.com/lat9/edit_orders/assets/2685585/d9b66e79-df9d-45eb-92d0-2949498412e4)
