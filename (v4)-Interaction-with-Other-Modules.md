@@ -7,21 +7,22 @@ If your store includes products with attributes and your want EO to display your
 
 1.  If you don't already have a template-override version of the file, make one by copying /includes/modules/attributes.php to /includes/modules/YOUR_TEMPLATE/attributes.php.
 2.  Locate the following section (towards the top of the file):
-
-                        if (PRODUCTS\_OPTIONS\_SORT_ORDER=='0') {
-                          $options\_order\_by= ' order by LPAD(popt.products\_options\_sort_order,11,"0")';
+```php
+                        if (PRODUCTS_OPTIONS_SORT_ORDER=='0') {
+                          $options_order_by= ' order by LPAD(popt.products_options_sort_order,11,"0")';
                         } else {
-                          $options\_order\_by= ' order by popt.products\_options\_name';
+                          $options_order_by= ' order by popt.products_options_name';
                         }
-                    
+```                  
     
 3.  Change the line indicated:
-    
-                        if (PRODUCTS\_OPTIONS\_SORT_ORDER=='0') {
-                          $options\_order\_by= ' order by LPAD(popt.products\_options\_sort_order,11,"0"), popt.products\_options\_name';
+```php
+                        if (PRODUCTS_OPTIONS_SORT_ORDER=='0') {
+                          $options_order_by= ' order by LPAD(popt.products_options_sort_order,11,"0"), popt.products_options_name';
                         } else {
-                          $options\_order\_by= ' order by popt.products\_options\_name';
+                          $options_order_by= ' order by popt.products_options_name';
                         }
+```
 
 ## Local Sales Tax
 _Edit Orders_ has been validated with _Local Sales Tax_ v2.3.5 or newer installed; previous versions are not supported. To integrate the two plugins, you'll need to copy the file `/includes/functions/extra_functions/functions_local_sales_taxes.php` to `/YOUR_ADMIN/includes/functions/extra_functions/functions_local_sales_taxes.php` for that order-total module to "find" the functions it needs!
