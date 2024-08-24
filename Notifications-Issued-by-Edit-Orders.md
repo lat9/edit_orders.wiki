@@ -1,9 +1,6 @@
 _Edit Orders_ issues various notifications to enable site-specific (or other plugins) to seamlessly integrate with _EO_ without modifications.
 
 ## Issued by `edit_orders.php`
-_Edit Orders_ issues various notifications to enable site-specific (or other plugins) to seamlessly integrate with _EO_ without modifications.
-
-## Issued by `edit_orders.php`
 
 These notifications are issued in `global` scope via `$zco_notifier`.
 
