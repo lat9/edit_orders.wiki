@@ -15,3 +15,13 @@ This version will address these GitHub issues:
 - https://github.com/lat9/edit_orders/issues/145
 - https://github.com/lat9/edit_orders/issues/59
 - https://github.com/lat9/edit_orders/issues/58
+
+Additional notifications to consider:
+- `shopping_cart.php`
+  - NOTIFIER_CART_GET_PRODUCTS_END
+  - NOTIFIER_CART_SHOW_TOTAL_END
+  - NOTIFIER_CART_SHOW_TOTAL_BEFORE_DISCOUNT_END
+- `functions_attributes.php`
+  - NOTIFY_GET_ATTRIBUTE_DETAILS
+  - NOTIFY_ZEN_HAS_PRODUCT_ATTRIBUTES_CHECK
+  - NOTIFY_GET_ATTRIBUTE_DETAILS_BY_ID
