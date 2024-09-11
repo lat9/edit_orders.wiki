@@ -28,3 +28,16 @@ Additional notifications to consider:
   - NOTIFY_GET_ATTRIBUTE_DETAILS
   - NOTIFY_ZEN_HAS_PRODUCT_ATTRIBUTES_CHECK
   - NOTIFY_GET_ATTRIBUTE_DETAILS_BY_ID
+
+## Tax Reconstruction Issues
+The way a storefront order's `ot_tax` values and, as important, titles are created depends on a couple of factors:
+1. The value for **Configuration :: My Store :: Show Split Tax Lines**
+2. Whether a site has multiple tax-rates set for a given `Tax Class`
+3. Whether the customer-selected shipping module has its own `Tax Class` or reuses that configured for the products.
+
+For these examples, I'm using the demo products' installation as a start.  That installation defines a `Tax Class` of "Taxable Goods" with a default tax-rate for Florida of 7% with a description of `FL TAX 7.0%`. For Florida, I've added an additional county tax-rate for that tax-class and added another tax-class that can be configured into various shipping modules. I've also added another Zone Definition for US/GA taxes, so the current "Tax Rates" show as:
+![image](https://github.com/user-attachments/assets/755dfabc-96eb-4e77-b5c0-c66ecc72b2bb)
+
+I've updated the Flat-Rate shipping module to use the 'Shipping Tax' tax-class and the Per-Item module to use 'Taxable Goods'.
+
+
