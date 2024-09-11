@@ -40,4 +40,21 @@ For these examples, I'm using the demo products' installation as a start.  That 
 
 I've updated the Flat-Rate shipping module to use the 'Shipping Tax' tax-class and the Per-Item module to use 'Taxable Goods'.
 
+For a single product in the cart, shipping to Florida and choosing the Per-Item shipping, the order's totals are recorded differently for various combinations of the above factors.  Here's the product
+![image](https://github.com/user-attachments/assets/7ead5cae-7f4b-422a-a61a-d19a3a2b43aa)
+
+With "Show Split Tax Lines" set to 'false':
+
+![image](https://github.com/user-attachments/assets/5f4df33c-7484-4c82-90d4-381ba675adab)
+
+With "Show Split Tax Lines" set to 'true':
+
+![image](https://github.com/user-attachments/assets/50c1927d-e6d3-436d-95b2-202ca1ee514e)
+
+Switching to a shipping-address in Georgia and using Per-Item shipping, the shipping tax and products' tax are properly combined:
+
+![image](https://github.com/user-attachments/assets/4fd08f1c-7060-41e7-b5d3-297f66cebd5b)
+
+
+
 
