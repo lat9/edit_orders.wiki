@@ -9,6 +9,8 @@ v5.0.0 and later of Edit Orders is delivered as a Zen Cart encapsulated plugin a
   - A product or product-variant in the order has been removed from the site.
   - A product in the order was on special/sale when the order was placed, but the special/sale has expired.
 
+_**Note**_: `PHP_FLOAT_EPSILON` is 2.2204460492503E-16
+
 This version will address these GitHub issues:
 - https://github.com/lat9/edit_orders/issues/242
 - https://github.com/lat9/edit_orders/issues/239
