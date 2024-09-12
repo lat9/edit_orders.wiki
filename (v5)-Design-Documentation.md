@@ -32,6 +32,7 @@ Additional notifications to consider:
 ## Tax Reconstruction Issues
 The way a storefront order's `ot_tax` values and, as important, titles are created depends on a couple of factors:
 1. The value for **Configuration :: My Store :: Show Split Tax Lines**
+2. The value for **Configuration :: My Store :: Sales Tax Display Status**, which indicates whether/not to include 0-value taxes in an order's recording.
 2. Whether a site has multiple tax-rates set for a given `Tax Class`
 3. Whether the customer-selected shipping module has its own `Tax Class` or reuses that configured for the products.
 
