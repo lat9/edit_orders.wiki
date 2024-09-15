@@ -3,6 +3,7 @@ v5.0.0 and later of Edit Orders is delivered as a Zen Cart encapsulated plugin a
 - Use AJAX to enable an admin to make all changes necessary, committing those changes only when satisfied with the outcome.
 - Run under zc210 and later without core-file changes.
   - Will run under zc201 with various zc210 PRs required.
+    - https://github.com/zencart/zencart/pull/6750
   - Might run, but isn't supported, on Zen Cart versions prior to 2.0.1.
 - Reuse (as much as possible) the Zen Cart base installation of the `order` and `shopping_cart` classes, recognizing the possible situations:
   - A coupon was applied to the original order, but either the coupon has expired or its number of uses has been exceeded.
