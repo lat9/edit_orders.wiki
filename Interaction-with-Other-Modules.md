@@ -2,27 +2,29 @@ The following is a list of some commonly installed 3rd party Zen Cart modules (p
 
 Order-total modules are used to change the total cost of an order. _Edit Orders_ uses the same order-total modules as the storefront checkout process. Most of the order-total modules which ship with Zen Cart have been validated and work as expected (ot\_coupon, ot\_gv, ot\_loworderfee, ot\_shipping, ot\_subtotal, ot\_tax and ot_total). Both `ot_subtotal` and `ot_total` must be enabled for _Edit Orders_ to function correctly.
 
-## Attributes
-If your store includes products with attributes and your want EO to display your products' attributes _in the same order_ as the storefront operation, you'll need to make a change to `/includes/modules/attributes.php`. See [this](https://www.zen-cart.com/showthread.php?222184-Product-attribute-sorting) Zen Cart posting for additional information.
+## Order-Total Modules: Changes Required
 
-1.  If you don't already have a template-override version of the file, make one by copying /includes/modules/attributes.php to /includes/modules/YOUR_TEMPLATE/attributes.php.
-2.  Locate the following section (towards the top of the file):
+If an order-total module requires a form-input, that module will require changes for use with Edit Orders<sup>5</sup>.  Specifically, an order-total must:
+
+1. Declare itself as a `credit_class` module.
+2. Include a publicly-scoped array named `eoInfo`. This array enables EO to communicate with the order-total regarding the total's inclusion in the order as well as the total's current title and value.
+
 ```php
-                        if (PRODUCTS_OPTIONS_SORT_ORDER=='0') {
-                          $options_order_by= ' order by LPAD(popt.products_options_sort_order,11,"0")';
-                        } else {
-                          $options_order_by= ' order by popt.products_options_name';
-                        }
-```                  
-    
-3.  Change the line indicated:
-```php
-                        if (PRODUCTS_OPTIONS_SORT_ORDER=='0') {
-                          $options_order_by= ' order by LPAD(popt.products_options_sort_order,11,"0"), popt.products_options_name';
-                        } else {
-                          $options_order_by= ' order by popt.products_options_name';
-                        }
+public array $eoInfo;
+
+public function __construct()
+{
+    ...
+        
+    $this->eoInfo = [
+        'installed' => false,
+        'title' => $this->title,
+        'value' => 0,
+    ]
+}
 ```
+
+You can refer to the `ot_misc_cost.php` and `ot_onetime_discount.php` order totals that are part of the Edit Orders distribution as well as [`ot_priority_handling`](https://github.com/lat9/priority_handling), v2.0.0 or later, for examples of the usage.
 
 ## Local Sales Tax
 _Edit Orders_ has been validated with _Local Sales Tax_ v2.3.5 or newer installed; previous versions are not supported. To integrate the two plugins, you'll need to copy the file `/includes/functions/extra_functions/functions_local_sales_taxes.php` to `/YOUR_ADMIN/includes/functions/extra_functions/functions_local_sales_taxes.php` for that order-total module to "find" the functions it needs!
@@ -38,5 +40,4 @@ Here are some common causes of issues with 3rd-party order-total modules and pos
 
 1.  The order-total's installation includes additional storefront functions.
     * Copy the order-total's function file(s) to your store's `/YOUR_ADMIN/includes/functions/extra_functions` directory.
-2.  The order-total inspects the values in `$_SESSION['cart']` instead of those present in the `$order` object to determine the associated value to display.
-    * Update the module to check and use the `$order` object.
+2.  The order-total has not been updated for use with EO<sup>5</sup>.
