@@ -1,67 +1,63 @@
-_Edit Orders_ issues various notifications to enable site-specific (or other plugins) to seamlessly integrate with _EO_ without modifications.
+_Edit Orders_ issues various notifications to enable site-specific (or other plugins) to seamlessly integrate with _EO_ without modifications.  Since the processing for EO<sup>5</sup> is very different from previous versions, there are some previous notifications that have been removed.
 
-## Issued by `edit_orders.php`
+## Deprecated Notifications
 
-These notifications are issued in `global` scope via `$zco_notifier`.
+**Note**: If not otherwise indicated, the notification was removed in EO<sup>5</sup>.
+
+| Notifier                                   | Description                                                  |
+| ------------------------------------------ | ------------------------------------------------------------ |
+| EDIT_ORDERS_PRE_UPDATE_ORDER               | Issued during the `update_order` processing, just prior to updating the base order database record. |
+| EDIT_ORDERS_PRE_UPDATE_PRODUCTS            | Issued during the `update_order` processing, just prior to the loop that adds/updates each product in the order. |
+| EDIT_ORDER_ORDER_UPDATED_SUCCESS           | Issued during the `update_order` processing, when the order has been successfully updated. |
+| EDIT_ORDERS_ORDER_UPDATED                  | Issued at the end of the `update_order` processing, just prior to the redirect. |
+| EDIT_ORDERS_START_ADD_PRODUCT              | Issued just prior to the start of the `add_prdct` processing, after the product's quantity and attributes have been selected. |
+| EDIT_ORDERS_PRODUCT_ADDED                  | Issued near the end of the `add_prdct` processing, just prior to the order's status-history update and the redirect. |
+| EDIT_ORDERS_ADDITIONAL_ADDRESS_ROWS        | Issued at the end of the rendering of the order's address block. **Removed in EO 4.6.0.** |
+| EDIT_ORDERS_STATUS_DISPLAY_ARRAY_INIT      | Issued just prior to rendering the order's status-history table. |
+| EDIT_ORDERS_ADDITIONAL_OSH_CONTENT         | Issued just after rendering the **Comments** input field.    |
+| EDIT_ORDERS_ADD_PRODUCT_STOCK_DECREMENT    | Issued at the start of `eo_add_product_to_order`, enabling a different stock-handler to manage any stock-decrement.  Replaced by `NOTIFY_EO_PRODUCT_ADDED` and/or `NOTIFY_EO_PRODUCT_CHANGED`, with different parameters. |
+| NOTIFY_EO_ADD_PRODUCT                      | Issued by `eo_add_product_to_order` just after creating a product's base `orders_products` table record.  Replaced by `NOTIFY_EO_ADD_PRODUCT_TO_CART`, `NOTIFY_EO_PRODUCT_ADDED` and/or`NOTIFY_EO_PRODUCT_CHANGED`. |
+| NOTIFY_EO_ADD_PRODUCT_ATTRIBUTE            | Issued by `eo_add_product_to_order` just after creating a product attribute's `orders_products_attributes` table record.  Replaced by `NOTIFY_EO_PRODUCT_ATTRIBUTE_ADDED` with different parameters. |
+| NOTIFY_EO_ADD_PRODUCT_DOWNLOAD             | Issued by `eo_add_product_to_order` just after creating a product download attribute's `orders_products_download` table record.  Replaced by `NOTIFY_EO_PRODUCT_DOWNLOAD_ADDED`, with different parameters. |
+| EDIT_ORDERS_ADD_PRODUCT                    | Issued just prior to `eo_add_product_to_order`'s return.  EO<sup>5</sup> recognizes that an _added_ product is different from a _changed_ one.  Replaced by Replaced by `NOTIFY_EO_PRODUCT_ADDED` and/or`NOTIFY_EO_PRODUCT_CHANGED`, with different parameters. |
+| EDIT_ORDERS_REMOVE_PRODUCT_STOCK_DECREMENT | Issued at the start of `eo_remove_product_from_order`, enabling a different stock-handler to manage any 'return to stock'.  Replaced by `NOTIFY_EO_PRODUCT_REMOVED`, with different parameters. |
+| EDIT_ORDERS_REMOVE_PRODUCT                 | Issued close to the end of `eo_remove_product_from_order`, just prior to removal from the "standard" database tables.  Replaced by `NOTIFY_EO_PRODUCT_REMOVED`, with different parameters. |
+| EO_UPDATE_DATABASE_ORDER_TOTALS_MAIN       | Issued by `eo_update_database_order_totals`, just prior to the loop that updates the order's totals. |
+| EO_UPDATE_DATABASE_ORDER_TOTALS_ITEM       | Issued by `eo_update_database_order_totals`, once for each order-total to be written for the order. |
+| NOTIFY_EO_REMOVE_SHIPPING_TAX              | Issued at the start of the `removeTaxFromShippingCost` method, allowing an observer to override EO's normal processing. |
+| NOTIFY_EO_GET_PRODUCTS_STOCK               | Issued at the start of the `getProductsStock` method, allowing an observer to supply the specified product's (including attributes) in-stock quantity.  Replaced by `NOTIFY_EO_GET_PRODUCTS_AVAILABLE_STOCK`. |
+
+## Notifications Issued
 
 | Notifier                                                     | Description                                                  |
 | ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [EDIT_ORDERS_START_ACTION_PROCESSING](#start-action-processing) | Issued just prior to the start of the _EO_ `action` processing. |
-| [EDIT_ORDERS_PRE_UPDATE_ORDER](#pre-update-order)            | Issued during the `update_order` processing, just prior to updating the base order database record. |
-| [EDIT_ORDERS_PRE_UPDATE_PRODUCTS](#pre-update-products)      | Issued during the `update_order` processing, just prior to the loop that adds/updates each product in the order. |
-| [EDIT_ORDER_ORDER_UPDATED_SUCCESS](#order-updated-success)   | Issued during the `update_order` processing, when the order has been successfully updated. |
-| [EDIT_ORDERS_ORDER_UPDATED](#order-updated)                  | Issued at the end of the `update_order` processing, just prior to the redirect. |
-| [EDIT_ORDERS_START_ADD_PRODUCT](#start-add-product)          | Issued just prior to the start of the `add_prdct` processing, after the product's quantity and attributes have been selected. |
-| [EDIT_ORDERS_PRODUCT_ADDED](#product-added)                  | Issued near the end of the `add_prdct` processing, just prior to the order's status-history update and the redirect. |
-| ~[EDIT_ORDERS_ADDITIONAL_ADDRESS_ROWS](#additional-address-rows)~ | ~Issued at the end of the rendering of the order's address block.~ **Removed in EO 4.6.0.** |
-| [EDIT_ORDERS_ADDL_CUSTOMER_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *customer-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDL_BILLING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *billing-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDL_SHIPPING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *shipping-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDITIONAL_CONTACT_INFORMATION](#additional-contact-information) | Issued after rendering the 'base' order's contact information. |
-| [EDIT_ORDERS_FORM_ADDITIONAL_INPUTS](#form-additional-inputs) | Issued just prior to rendering the `update` button, allowing additional form inputs to be supplied. |
-| [EDIT_ORDERS_PRODUCTS_HEADING_1](#products-heading-1)        | Issued just prior to rendering the first heading-column of the order's products' listing. |
-| [EDIT_ORDERS_PRODUCTS_DATA_1](#products-data-1)              | Issued just prior to rendering the first data-column of the order's products' listing, once for each product in the order. |
+| [NOTIFY_EO_ADDL_CUSTOMER_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *customer-address* block. Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_ADDL_CUSTOMER_ADDRESS_ROWS`. |
+| [NOTIFY_EO_ADDL_BILLING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *billing-address* block. Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_ADDL_BILLING_ADDRESS_ROWS`. |
+| [NOTIFY_EO_ADDL_SHIPPING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *shipping-address* block. Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_ADDL_SHIPPING_ADDRESS_ROWS`. |
+| [NOTIFY_EO_UPDATING_ADDR_FIELD](#updating-address-field)     | Issued during an order's address-related update when a non-built-in field is found.  Added in EO<sup>5</sup>. |
+| [NOTIFY_EO_ADDL_CONTACT_INFO](#additional-contact-information) | Issued after rendering the 'base' order's contact information.  Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_ADDITIONAL_CONTACT_INFORMATION`. |
+| [NOTIFY_EO_UPDATE_FORM_ADDL_INPUTS](#form-additional-inputs) | Issued just prior to rendering the "Update" block, allowing additional form inputs to be supplied.  Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_FORM_ADDITIONAL_INPUTS`. |
+| [NOTIFY_EDIT_ORDERS_PRODUCTS_HEADING_1](#products-heading-1) | Issued just prior to rendering the first heading-column of the order's products' listing. Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_PRODUCTS_HEADING_1`. |
+| [NOTIFY_EDIT_ORDERS_PRODUCTS_DATA_1](#products-data-1)       | Issued just prior to rendering the first data-column of the order's products' listing, once for each product in the order. Renamed in EO<sup>5</sup>, was `EDIT_ORDERS_PRODUCTS_DATA_1`. |
 | [EDIT_ORDERS_DISPLAY_ONLY_TOTALS](#display-only-totals)      | Issued just prior to rendering the order-totals' section.    |
-| [EDIT_ORDERS_STATUS_DISPLAY_ARRAY_INIT](#status-display-array-init) | Issued just prior to rendering the order's status-history table. |
-| [EDIT_ORDERS_ADDITIONAL_OSH_CONTENT](#additional-osh-content) | Issued just after rendering the **Comments** input field.    |
-| [EDIT_ORDERS_ADDITIONAL_JS](#additional_js)                  | Issued at the end of the `edit_orders` page's rendering, just prior to the footer. |
-
-## Issued by `edit_orders_functions.php`
-
-These notifications are issued in `function` scope via `$zco_notifier`.
-
-| Notifier                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
-| [NOTIFY_ZEN_GET_TAX_DESCRIPTION_OVERRIDE](#zen-get-tax-description-override) | Issued at the start of_EO_'s `zen_get_tax_description` function, mimicking that given during the storefront version of the function. |
-| [NOTIFY_ZEN_GET_MULTIPLE_TAX_RATES_OVERRIDE](#zen-get-multiple-tax-rates-override) | Issued at the start of_EO_'s `zen_get_multiple_tax_rates` function, mimicking that given during the storefront version of the function. |
-| [EDIT_ORDERS_ADD_PRODUCT_STOCK_DECREMENT](#add-product-stock-decrement) | Issued at the start of `eo_add_product_to_order`, enabling a different stock-handler to manage any stock-decrement. |
-| [NOTIFY_EO_ADD_PRODUCT](#add-product-record)                 | Issued by `eo_add_product_to_order` just after creating a product's base `orders_products` table record.  Added in EO v4.7.0. |
-| [NOTIFY_EO_ADD_PRODUCT_ATTRIBUTE](#add-product-attribute)    | Issued by `eo_add_product_to_order` just after creating a product attribute's `orders_products_attributes` table record.  Added in EO v4.7.0. |
-| [NOTIFY_EO_ADD_PRODUCT_DOWNLOAD](#add-product-download)      | Issued by `eo_add_product_to_order` just after creating a product download attribute's `orders_products_download` table record.  Added in EO v4.7.0. |
-| [EDIT_ORDERS_ADD_PRODUCT](#add-product)                      | Issued just prior to `eo_add_product_to_order`'s return.     |
-| [EDIT_ORDERS_REMOVE_PRODUCT_STOCK_DECREMENT](#remove-product-stock-decrement) | Issued at the start of `eo_remove_product_from_order`, enabling a different stock-handler to manage any 'return to stock'. |
-| [EDIT_ORDERS_REMOVE_PRODUCT](#remove-product)                | Issued close to the end of `eo_remove_product_from_order`, just prior to removal from the "standard" database tables. |
-| [EO_UPDATE_DATABASE_ORDER_TOTALS_MAIN](#update-database-order-totals-main) | Issued by `eo_update_database_order_totals`, just prior to the loop that updates the order's totals. |
-| [EO_UPDATE_DATABASE_ORDER_TOTALS_ITEM](#update-database-order-totals-item) | Issued by `eo_update_database_order_totals`, once for each order-total to be written for the order. |
+| [EDIT_ORDERS_ADDITIONAL_JS](#additional-js)                  | Now issued by EO's javascript handler, loaded during the page's HTML header. |
+| [NOTIFY_ADMIN_ORDERS_STATUS_HISTORY_EXTRA_COLUMN_HEADING](#status-history-table-headings) | Issued during the creation of the order's status-history table's header.  Shared with the built-in `Customers :: Orders` detailed display. |
+| [NOTIFY_ADMIN_ORDERS_STATUS_HISTORY_EXTRA_COLUMN_DATA](#status-history-table-data) | Issued once for each of the order's current status-history table's records.  Shared with the built-in `Customers :: Orders` detailed display. |
+| [NOTIFY_ADMIN_ORDERS_ADDL_HISTORY_INPUTS](#status-history-modal-input) | Issued once during the rendering of the status-history update modal form. |
+| [NOTIFY_EO_ADD_PRODUCT_TO_CART](#add-product-to-cart)        | Issued by the `addProductToCart` method, just after adding/updating a product in EO's "cart".  Added in EO<sup>5</sup>; replaces `NOTIFY_EO_ADD_PRODUCT`. |
+| [NOTIFY_EO_PRODUCT_ATTRIBUTE_ADDED](#add-product-attribute)  | Issued by `updateOrderedProductsInDb` just after creating a product attribute's `orders_products_attributes` table record.  Replaces `NOTIFY_EO_ADD_PRODUCT_ATTRIBUTE` with different parameters. |
+| [NOTIFY_EO_PRODUCT_DOWNLOAD_ADDED](#add-product-download)    | Issued by `updateOrderedProductsInDb` just after creating a product download attribute's `orders_products_download` table record.  Added EO<sup>5</sup>; replaces `NOTIFY_EO_ADD_PRODUCT_DOWNLOAD` with different parameters. |
+| [NOTIFY_EO_PRODUCT_ADDED](#add-product)                      | Issued by `updateOrderedProductsInDb` just after creating a record in the `orders_products` table.  Added in EO<sup>5</sup>; replaces `EDIT_ORDERS_ADD_PRODUCT` with different parameters. |
+| [NOTIFY_EO_PRODUCT_CHANGED](#update-product)                 | Issued by `updateOrderedProductsInDb` just after updating a record in the `orders_products` table.  Added in EO<sup>5</sup>; replaces `EDIT_ORDERS_ADD_PRODUCT` with different parameters. |
+| [NOTIFY_EO_PRODUCT_REMOVED](#remove-product)                 | Issued by `updateOrderedProductsInDb`, just after removing the product from the "standard" order-related database tables.  Added in EO<sup>5</sup>; replaces `EDIT_ORDERS_REMOVE_PRODUCT`. |
 | [EDIT_ORDERS_CHECKS_AND_WARNINGS](#checks-and-warnings)      | Issued by `eo_checks_and_warnings`, giving an observer to add any additional checks and warnings. |
-
-## Issued by `editOrders.php`
-
-These notifications are issued in `function` scope via `$this`, so watching observers have access to the class' _public_ variables.
-
-| Notifier                                                     | Description                                                  |
-| ------------------------------------------------------------ | ------------------------------------------------------------ |
 | [NOTIFY_EO_GET_ORDER_SHIPPING_TAX](#get-order-shipping-tax)  | Issued at the start of the `calculateOrderShippingTax` method, allowing an observer to override the shipping tax _value_. |
 | [NOTIFY_EO_GET_ORDER_SHIPPING_TAX_RATE](#get-order-shipping-tax-rate) | Issued at the start of the `eoGetShippingTaxRate` method, allowing an observer to override the shipping tax _rate_. |
-| [NOTIFY_EO_REMOVE_SHIPPING_TAX](#remove-shipping-tax)        | Issued at the start of the `removeTaxFromShippingCost` method, allowing an observer to override EO's normal processing. |
-| [NOTIFY_EO_GET_PRODUCTS_STOCK](#get-products-stock)          | Issued at the start of the `getProductsStock` method, allowing an observer to supply the specified product's (including attributes) in-stock quantity. |
+| [NOTIFY_EO_GET_PRODUCTS_AVAILABLE_STOCK](#get-products-stock) | Issued at the start of the `getProductsAvailableStock` method, allowing an observer to supply the specified product's (including attributes) in-stock quantity.  Replaces `NOTIFY_EO_GET_PRODUCTS_STOCK`. |
 
 ## Detailed Descriptions
 The sections below document the variables supplied by each notification.
-
------
-
-### Issued by `edit_orders.php`
 
 
 #### Start Action Processing
@@ -70,127 +66,9 @@ This notifier fires at the very beginning of _EO_'s processing, just prior to it
 
 A watching observer can inspect the contents of the `$_GET` and `$_POST` arrays to determine what to do next.
 
-#### Pre-Update Order
-
-This notifier fires during `update_order` processing, just prior to writing the updates to the order's base database record, in the `orders` table.  The observer has the opportunity to
-
-1. Make updates to the to-be-written `orders` table data.
-2. Deny the update.  If denied, it's the observer's responsibility to issue any `messageStack` message identifying why the update was denied.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Identifies the `orders_id` of the order being edited.  |
-|       $p2       | (r/w) Contains a reference to the 'simple' `$sql_data_array` to be written via `zen_db_perform` to the store's `orders` table. |
-|       $p3       | (r/w) Contains a reference to the (boolean) `$allow_update` flag, initially set to `true`.  The observer sets this value to `(bool)false` if the order-update should be disallowed. |
-
-#### Pre-Update Products
-
-This notifier fires during `update_order` processing, just prior to the loop that adds each product to the order.  The observer can inspect and/or manipulate the `$_POST` data.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                 |
-| :-------------: | :---------------------------------------------------------- |
-|       $p1       | (r/o) Identifies the `orders_id` of the order being edited. |
-
-#### Order Updated Success
-
-This notifier fires at the end of `update_order` processing, _if and only if_ the order was successfully updated.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                 |
-| :-------------: | :---------------------------------------------------------- |
-|       $p1       | (r/o) Identifies the `orders_id` of the order being edited. |
-
-#### Order Updated
-
-This notifier **unconditionally** fires at the very end of `update_order` processing, just prior to the redirect.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the order-object that represents the just-updated order. |
-
-#### Start Add Product
-
-This notifier fires at the beginning of the section that adds a product to the order, after gathering the quantity and any attributes.  The observer can inspect and/or modify the contents of the associated `$_POST` data.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the `orders_id` of the order to which the product is being added. |
-
-#### Product Added
-
-This notifier fires near the end of `add_prdct` processing, just prior to the status-history update and redirect.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the order-object that represents the just-updated order. |
-
-#### Additional Address Rows
-
-##### EO Versions Prior to v4.6.0
-
-This notifier fires after the 'base' address rows are rendered, allowing an observer to supply additional rows associated with the three address elements (customer, billing, shipping).  I'm not proud of this one, and it's on the `deprecation` list!
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the order-object that represents the order.   |
-|       $p2       | (r/w) Contains a reference to the `$additional_rows` string, which is _directly output_ to the screen. |
-
-##### EO Versions v4.6.0 and Later
-
-These notifiers fires after the 'base' address rows are rendered, allowing an observer to supply additional rows associated with a specific address elements (customer, billing, shipping).
-
-A watching observer adds its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'label' => label_text,  //-No trailing ':', that will be added by EO.
-    'value' => the associated form-field value
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the 'base' order fields for the specific address-element, e.g. `$order->customer`, `$order->billing` or `$order->delivery`. |
-|       $p2       | (r/w) Contains a reference to the `$additional_rows` array, initialized to an empty array.  An observer provides the content-specific additions in the format described above. |
-
-#### Additional Contact Information
-
-This notifier fires after the 'base' contact information, e.g. telephone, email address, has been rendered, giving an observer the opportunity to supply additional data for the output.
-
-A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'label' => label_text,
-    'content' => the entry's content
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the order-object that represents the order.   |
-|       $p2       | (r/w) Contains a reference to the `$additional_content_info` array, formatted as described above.  The value is initialized to an empty array. |
-
 #### Form Additional Inputs
 
-This notifier fires just prior to rendering the `update` button, enabling additional upper-form inputs to be supplied.
+This notifier fires just prior to rendering the "Update" block, enabling additional upper-form inputs to be supplied.
 
 The following variables are passed with the notification:
 
@@ -198,6 +76,43 @@ The following variables are passed with the notification:
 | :-------------: | :----------------------------------------------------------- |
 |       $p1       | (r/o) Contains the order-object that represents the order.   |
 |       $p2       | (r/w) Contains a reference to the `$additional_inputs` string, to which an observer can _append_ its additional inputs.  The value is initialized as an empty string. |
+
+#### Additional Address Rows
+
+These notifiers (one for each of the Customers, Billing and Delivery addresses) enable an observer to insert additional data-entry fields into an address-change modal form.  Any fields supplied are added after the built-in address fields.
+
+The additional fields' information is provided by a collection of associative arrays in the following format; all fields are required:
+
+```php
+$p2[] = [
+    'label' => 'The text to include for the field label',
+    'field_id' => 'label "for" attribute, must match id of input field'
+    'input' => 'The form-field to be output, one per entry',
+];
+```
+
+**Note**: If the 'label' is specified as an empty string, the label tag isn't generated and the 'field_id' is not used. Observers can use this to insert hidden fields into the address form.
+
+The following variables are passed with the notification:
+
+| Variable 'name' | Description                                                  |
+| :-------------: | :----------------------------------------------------------- |
+|       $p1       | (r/o) Contains an associative array containing the `order` object's formatting of the address. |
+|       $p2       | (r/w) Contains a reference to the `$additional_rows` array.  Any additional by the observer must be formatted as described above. |
+
+#### Updating Address Field
+
+This notifier fires during EO's building of a SQL query to update one of the addresses within the order, when an updated field is one that an observer has added via its response to `NOTIFY_EO_ADDL_CUSTOMER_ADDRESS_ROWS`, `NOTIFY_EO_ADDL_BILLING_ADDRESS_ROWS` or `NOTIFY_EO_ADDL_SHIPPING_ADDRESS_ROWS`.
+
+The watching observer can change the form-field name to reflect any `orders` table database field name and/or identify the 'type' of value to be sanitized (see [this](https://docs.zen-cart.com/dev/code/database_querying/#sanitizing-inputs) Zen Cart docs' article for additional information).
+
+The following variables are passed with the notification:
+
+| Variable 'name' | Description                                                  |
+| :-------------: | :----------------------------------------------------------- |
+|       $p1       | An associative array containing:<br>'original_values'.  The order's original values for all the address' fields, an array.<br>'field_prefix'.  Identifies which 'type' of address is being processed.  One of `customer_`, `billing_` or `delivery_`.<br>'field_name'.  Identifies the form-field's name, a string.<br>'updated_value'.  Identifies the to-be-applied updated value for the field. |
+|       $p2       | (r/w) Contains a reference to the `$key_change` variable.  If the database field-name is _different from_ the form-field name, the observer sets that string name to be used for the database update. |
+|       $p3       | (r/w) Contains a reference to the `$key_type` variable.  If the field value is to be stored in the database with a sanitization type _other than_ `stringIgnoreNull`, the observer sets that string sanitization type. |
 
 #### Products Heading 1
 
@@ -239,6 +154,26 @@ The following variables are passed with the notification:
 |       $p1       | (r/o) An associative array that contains the `orders_products` values for the current product. |
 |       $p2       | (r/w) Contains a reference to the `$extra_data` array, formatted as described above.  The value is initialized to `(bool)false`.  Observers should check that the `$p2` value is specifically `(bool)false` before initializing, since multiple observers might be injecting content! |
 
+#### Additional Contact Information
+
+This notifier fires after the 'base' contact information, e.g. telephone, email address, has been rendered, giving an observer the opportunity to supply additional data for the output.
+
+A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
+
+```
+array(
+    'label' => label_text,
+    'content' => the entry's content
+)
+```
+
+The following variables are passed with the notification:
+
+| Variable 'name' | Description                                                  |
+| :-------------: | :----------------------------------------------------------- |
+|       $p1       | (r/o) Contains the order-object that represents the order.   |
+|       $p2       | (r/w) Contains a reference to the `$additional_content_info` array, formatted as described above.  The value is initialized to an empty array. |
+
 #### Display Only Totals
 
 This notifier fires just prior to rendering the order's totals' block, enabling an observer to indicate that there are additional order-totals that should be considered _display-only_.  The observer returns a comma-separated string of order-total module names, e.g. `ot_balance_due, ot_payment_received` that, if found in the order, should be displayed but not enabled as inputs.
@@ -252,40 +187,53 @@ The following variables are passed with the notification:
 |       $p1       | (n/a)                                                        |
 |       $p2       | (r/w) Contains a reference to the `$display_only_totals_list` string, initially set to an empty string. |
 
-#### Status History Display Init
+#### Status History Table Headings
 
-This notifier fires just prior to rendering the order's status-history table, giving an observer the opportunity to manipulate the table to re-arrange the order of each row's display and/or insert additional display fields.  The table's columns (left-to-right) will be displayed in the order specified in this table (first-to-last).
+This notifier fires during the rendering of the order's status-history table, enabling an observer to add heading content between the **Status** and **Comments** columns.  The notification is shared with the built-in Zen Cart `orders.php`, so an observer can be written to support both the base orders' display and Edit Orders'.
 
-Each table element is an associative array (keyed on the _field name_ in the `orders_status_history` table), containing an array with the following recognized elements:
+A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
 
-| Element 'name'       | Description                                                  |
-| -------------------- | ------------------------------------------------------------ |
-| `title`              | (Required) The title to be displayed in the table header for the data column.  Note that the 'title' can be blank, indicating that no title is associated with the database field and that the field is not displayed within the overall status table. |
-| `show_function`      | (Optional) Identifies the name of the function to be called to display the database value.  The function takes either 1 (the database value) or 2 (the database value and the field name), dpending on the value of the `include_field_name` element. If this element is not supplied, the value present in the database for this field is simply displayed. |
-| `include_field_name` | (Optional) If a `show_function` is identified and this element is `(bool)true`, then the `show_function` takes two parameters, as identified above. |
-| `align`              | (Optional) Identifies the alignment to be applied when rendering the element, one of: 'center', 'right' or 'left' (the default). |
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) The `orders_id` being displayed.                       |
-|       $p2       | (r/w) Contains a reference to the `$table_elements` array, initially an array in the above format containing keys for the `date_added`, `customer_notified`, `orders_status_id`, `comments` and, if present in the database, `updated_by` fields. |
-
-#### Additional OSH Content
-
-This notifier fires just after rendering the **Comments** input field, enabling a watching observer to add additional status-history form fields.
+```php
+array(
+    'align' => $alignment,    // One of 'center', 'right', or 'left' (optional)
+    'text' => $value
+)
+```
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) A copy of the current `$order` object.                 |
-|       $p2       | (r/w) Contains a reference to the `$additional_osh_content` array, initialized as an empty array.  The observer can add additional HTML content to be output; each array entry is rendered as a separate row on the screen. |
+|       $p1       | (r/o) An empty array.                                        |
+|       $p2       | (r/w) Contains a reference to the `$extra_headings` array, formatted as described above.  The value is initialized to `(bool)false`.  Observers should check that the `$p2` value is specifically `(bool)false` before initializing, since multiple observers might be injecting content! |
+
+#### Status History Table Content
+
+This notifier fires during the rendering of the order's status-history table, once for each existing history record, enabling an observer to add the data associated with the heading(s) added.  The notification is shared with the built-in Zen Cart `orders.php`, so an observer can be written to support both the base orders' display and Edit Orders'.
+
+A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
+
+```php
+array(
+    'align' => $alignment,    // One of 'center', 'right', or 'left' (optional)
+    'text' => $value
+)
+```
+
+The following variables are passed with the notification:
+
+| Variable 'name' | Description                                                  |
+| :-------------: | :----------------------------------------------------------- |
+|       $p1       | (r/o) An array containing the fields associated with the current status-history record. |
+|       $p2       | (r/w) Contains a reference to the `$extra_data` array, formatted as described above.  The value is initialized to `(bool)false`.  Observers should check that the `$p2` value is specifically `(bool)false` before initializing, since multiple observers might be injecting content! |
+
+#### Status History Modal Input
+
+This notifier fires during EO's creation of the modal-input form through which an additional status-history record is created.  No pertinent information is passed by this notification; the observer is expected to directly output any additional form elements.
 
 #### Additional JS
 
-This notifier fires at the very end of the `edit_orders` page's rendering, allowing an observer to include additional jQuery/javascript handlers for the page.  Each filenamed specified must exist in the site's `/admin/includes/javascript` sub-directory with a `.js` extension for inclusion.
+This notifier fires during the load of EO's javascript handler, allowing an observer to include additional jQuery/javascript handlers for the page.  Each filename specified must exist in the site's `/admin/includes/javascript` sub-directory with a `.js` extension for inclusion.
 
 The following variables are passed with the notification:
 
@@ -294,146 +242,71 @@ The following variables are passed with the notification:
 |       $p1       | (n/a)                                                        |
 |       $p2       | (r/w) Contains a reference to the `$addl_js_files` string, initialized as an empty string.  The observer appends the `filename`(s) of additional `.js` files to be included as a comma-separated string.  Note that other observers might have previously included their additional files, so a leading ', ' should be included if the value is not empty when received. |
 
------
+#### Add Product to Cart
 
-### Issued by `\admin\includes\functions\extra_functions\edit_orders_functions.php`
+This notifier is fired by the `addProductToCart`, just after creating shopping-cart formatted product.  Added in EO<sup>5</sup>.
 
-#### Zen Get Tax Description Override
-
-This notifier fires at the very start of EO's _possible_ inclusion of the `zen_get_tax_description` function, mimicking the notification fired by the storefront version of the function starting with zc156.  A watching observer can override the tax-description value returned.
-
-Globally available: `$db`.
+**Note**: This notification does not actually update the database, only the in-memory copy of the to-be-added product.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the function's inputs, as passed, in keys `class_id`, `country_id` and `zone_id`. |
-|       $p2       | (r/w) Contains a reference to the `$tax_description` string, initialized as an empty string.  The observer sets this value to the tax-description string that is returned. |
-
-#### Zen Get Multiple Tax Rates Override
-
-This notifier fires at the very start of EO's _possible_ inclusion of the `zen_get_multiple_tax_rates` function, mimicking the notification fired by the storefront version of the function starting with zc156.  A watching observer can override the tax-rates' array returned.
-
-Globally available: `$db`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the function's inputs, as passed, in keys `class_id`, `country_id`,  `zone_id` and `tax_description`. |
-|       $p2       | (r/w) Contains a reference to the `$rates_array` string, initialized as an empty string.  The observer sets this value to contain an _**array**_ of rates to be returned.  That value is an associative array, keyed by the `tax_description` with a value that represents the tax rate associated with the description (a value between 0 and 100). |
-
-#### Add Product Stock Decrement
-
-This notifier fires at the beginning of `eo_add_product_to_order`, giving an observer to override _EO_'s stock-decrement handling.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `product` array containing the current to-be-added product's information. |
-|       $p2       | (r/w) Contains a reference to the `$doStockDecrement` boolean value, initialized to `true`.  If the observer has already handled the product's stock-decrement, it sets this value to `(bool)false` prior to the return. |
-
-#### Add Product Record
-
-This notifier is fired by `eo_add_product_to_order`, just after creating the `orders_products` record for the base product information.  Added in EO v4.7.0.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `orders_products_id`, the `product` array containing the just added product's information and the `sql_data_array` just written to the `orders_products` table. |
+|       $p1       | (r/o) An associative array containing the added product's 'uprid' (a string),  the product's _current_ quantity in the cart ('qty', an `int` or `float`) and the `product` array containing the added/updated product's information. |
+|       $p2       | (r/w) A reference to the shopping-cart's formatting of the product. |
 
 #### Add Product Attribute
 
-This notifier is fired by `eo_add_product_to_order`, just after creating an`orders_products_attributes` record for a product's attribute.  Added in EO v4.7.0.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
+This notifier is fired by `updateOrderedProductsInDb`, just after creating an`orders_products_attributes` record for a product's attribute.  Added in EO<sup>5</sup>.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `orders_products_attributes_id`, the `product` array containing the just added product's information and the `sql_data_array` just written to the `orders_products_attributes` table. |
+|       $p1       | (r/o) An associative array containing the $sql_data_array ('sql') just written to the `orders_products_attributes` table, an array containing the attribute's base information ('attribute') and the attribute's additional information ('attribute_values'). |
 
 #### Add Product Download
 
-This notifier is fired by `eo_add_product_to_order`, just after creating an`orders_products_download` record for a product's download.  Added in EO v4.7.0.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
+This notifier is fired by `updateOrderedProductsInDb`, just after creating an`orders_products_download` record for a product's download.  Added in EO<sup>5</sup>.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `product` array containing the just added product's information and the `sql_data_array` just written to the `orders_products_download` table. |
+|       $p1       | (r/o) An associative array containing the just-created `orders_products_download` table index ('opd_insert_id') and the SQL data written to that table ('sql'). |
 
 #### Add Product
 
-This notifier fires at the end of `eo_add_product_to_order`, just prior to return, indicating that the product addition has completed.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
+This notifier fires during `updateOrderedProductsInDb`, just after inserting a new record in the `orders_products` table.  This gives an observer the opportunity to handle the associated product's in-stock quantity and/or update additional database fields.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `order_id` (the order's numeric id), the `orders_products_id` and the `product` array containing the just added product's information. Starting with EO v4.5.5, the array also contains the `sql_data_array` just written to the database. |
+|       $p1       | (r/o) An associative array containing the `sql` (the $sql_data_array used to create that new record) and the `updated_product` array containing the just added product's information. The `sql` array's `orders_products_id` identifies the newly-added `orders_products` table record. |
+|       $p2       | (r/w) A reference to the boolean `$products_quantity_updated`.  If the observer sets its value to something _other than_ `(bool)false`, EO will bypass its update of the product's `products_quantity` field value. |
 
-#### Remove Product Stock Decrement
+#### Update Product
 
-This notifier fires at the beginning of `eo_remove_product_from_order`, giving an observer to override _EO_'s _stock-increment_ handling.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
+This notifier fires during `updateOrderedProductsInDb`, just after updating an existing record in the `orders_products` table.  This gives an observer the opportunity to handle the associated product's in-stock quantity and/or update additional database fields.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `orders_products_id` (the removed product's numeric id). |
-|       $p2       | (r/w) Contains a reference to the `$doStockDecrement` boolean value, initialized to `true`.  If the observer has already handled the product's stock-increment, it sets this value to `(bool)false` prior to the return. |
+|       $p1       | (r/o) An associative array containing:<br>'orders_products_id'.  The `orders_products_id` record just updated.<br>'original_product'.  An associative array containing the original order's product information.<br>'updated_product'. An associative array containing the updated order's product information.<br>'changed_qty'.  An `int|float` value identifying the _change_ in quantity; can be either a positive or negative value. |
+|       $p2       | (r/w) A reference to the boolean `$products_quantity_updated`.  If the observer sets its value to something _other than_ `(bool)false`, EO will bypass its update of the product's `products_quantity` field value. |
 
 #### Remove Product
 
-This notifier fires at the end of `eo_remove_product_from_order`, prior to removing the product from the "standard" database tables, indicating that the product removal has completed.  The observer has the opportunity to remove the product from any other database tables.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
+This notifier fires during `updateOrderedProductsInDb`, just after removing the product from the "standard" database tables, indicating that the product removal has completed.  The observer has the opportunity to remove the product from any other database tables and/or update the removed product's in-stock quantity..
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `orders_products_id` (the removed product's numeric id). |
-
-#### Update Database Totals Main
-
-This notifier fires by `eo_update_database_order_totals`, just prior to the loop that updates individual order totals in the database.  The observer can use this notification to perform any initialization it requires for that loop.
-
-Globally available: `$db`, `$order`, `$eo`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                           |
-| :-------------: | :---------------------------------------------------- |
-|       $p1       | (r/o) Contains the order's `orders_id` numeric value. |
-
-#### Update Database Totals Item
-
-This notifier fires by `eo_update_database_order_totals`, within the loop that records each order-total in the order.
-
-Globally available: `$db`, `$order`, `$eo`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the order's `orders_id` numeric value.        |
-|       $p2       | (r/w) A reference to the current to-be-written total's information to be written to the database. |
+|       $p1       | (r/o) An associative array containing:<br>'orders_products_id'.  The `orders_products_id` record just updated.<br>'original_product'.  An associative array containing the original order's product information. |
+|       $p2       | (r/w) A reference to the boolean `$products_quantity_updated`.  If the observer sets its value to something _other than_ `(bool)false`, EO will bypass its update of the product's `products_quantity` field value. |
 
 #### Checks and Warnings
 
@@ -442,10 +315,6 @@ This notifier fires by `eo_checks_and_warnings`, giving an observer to add their
 Globally available: `$db`, `$messageStack`.
 
 There are no other variables passed in this notification.
-
------
-
-### Issued by `\admin\includes\classes\editOrders.php`
 
 #### Get Order Shipping Tax
 
@@ -472,480 +341,14 @@ The following variables are passed with the notification:
 |       $p1       | (r/o) A copy of the current `$order` object.                 |
 |       $p2       | (r/w) Contains a reference to the `$shipping_tax_rate` value, initialized as `(bool)false`.  The observer sets this value to the shipping tax rate (a value between 0 and 100) to be returned by the method. |
 
-#### Remove Shipping Tax
-
-This notifier fires at the very start of the `removeTaxFromShippingCost` method, allowing a watching observer to supply its custom processing, removing the shipping tax from the order's shipping cost.  The observer, if setting `$p2` to `(bool)true`, is expected to have removed the tax value from the order's `shipping_cost`, `tax` and `shipping_tax` variables (all present in `$p1->info`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (n/a)                                                        |
-|       $p2       | (r/2) Contains a reference to the current `$order` object.   |
-|       $p3       | (r/w) Contains a reference to the `$shipping_tax_processed` value, initialized as `(bool)false`.  The observer sets this value to `(bool)true` to indicate that it's handled the tax-removal. |
-
 #### Get Products Stock
 
-This notifier fires at the very start of the `getProductsStock` method, allowing a watching observer to supply the specified product's in-stock quantity.
+This notifier fires at the very start of the `getProductsAvailableStock` method, allowing a watching observer to supply the specified product's in-stock quantity.
 
 The following variables are passed with the notification:
 
 | Variable 'name' | Description                                                  |
 | :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) A copy of the `$products_id` (a 'uprid'), for which the quantity should be returned. |
+|       $p1       | (r/o) An array containing the 'uprid' (product's unique product id) and 'attributes' containing the shopping-cart formatted array of the product's attributes, for which the quantity should be returned. |
 |       $p2       | (r/w) Contains a reference to the method's `$stock_quantity` value, returned by the method if `$p3` is other than `(bool)false` upon return from the notification. |
 |       $p3       | (r/w) Contains a reference to the `$stock_handled` value, initialized as `(bool)false`.  The observer sets this value to `(bool)true` if it has supplied a 'stock_quantity' override. |
-These notifications are issued in `global` scope via `$zco_notifier`.
-
-| Notifier | Description |
-| ----- |  ----- |
-| [EDIT_ORDERS_START_ACTION_PROCESSING](#start-action-processing) | Issued just prior to the start of the _EO_ `action` processing. |
-| [EDIT_ORDERS_PRE_UPDATE_ORDER](#pre-update-order) | Issued during the `update_order` processing, just prior to updating the base order database record. |
-| [EDIT_ORDERS_PRE_UPDATE_PRODUCTS](#pre-update-products) | Issued during the `update_order` processing, just prior to the loop that adds/updates each product in the order. |
-| [EDIT_ORDER_ORDER_UPDATED_SUCCESS](#order-updated-success) | Issued during the `update_order` processing, when the order has been successfully updated. |
-| [EDIT_ORDERS_ORDER_UPDATED](#order-updated) | Issued at the end of the `update_order` processing, just prior to the redirect. |
-| [EDIT_ORDERS_START_ADD_PRODUCT](#start-add-product) | Issued just prior to the start of the `add_prdct` processing, after the product's quantity and attributes have been selected. |
-| [EDIT_ORDERS_PRODUCT_ADDED](#product-added) | Issued near the end of the `add_prdct` processing, just prior to the order's status-history update and the redirect. |
-| ~[EDIT_ORDERS_ADDITIONAL_ADDRESS_ROWS](#additional-address-rows)~ | ~Issued at the end of the rendering of the order's address block.~ **Removed in EO 4.6.0.** |
-| [EDIT_ORDERS_ADDL_CUSTOMER_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *customer-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDL_BILLING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *billing-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDL_SHIPPING_ADDRESS_ROWS](#additional-address-rows) | Issued at the end of rendering the order's *shipping-address* block.  **Added in EO 4.6.0** |
-| [EDIT_ORDERS_ADDITIONAL_CONTACT_INFORMATION](#additional-contact-information) | Issued after rendering the 'base' order's contact information. |
-| [EDIT_ORDERS_FORM_ADDITIONAL_INPUTS](#form-additional-inputs) | Issued just prior to rendering the `update` button, allowing additional form inputs to be supplied. |
-| [EDIT_ORDERS_PRODUCTS_HEADING_1](#products-heading-1) | Issued just prior to rendering the first heading-column of the order's products' listing. |
-| [EDIT_ORDERS_PRODUCTS_DATA_1](#products-data-1) | Issued just prior to rendering the first data-column of the order's products' listing, once for each product in the order. |
-| [EDIT_ORDERS_DISPLAY_ONLY_TOTALS](#display-only-totals) | Issued just prior to rendering the order-totals' section. |
-| [EDIT_ORDERS_STATUS_DISPLAY_ARRAY_INIT](#status-display-array-init) | Issued just prior to rendering the order's status-history table. |
-| [EDIT_ORDERS_ADDITIONAL_OSH_CONTENT](#additional-osh-content) | Issued just after rendering the **Comments** input field. |
-| [EDIT_ORDERS_ADDITIONAL_JS](#additional_js) | Issued at the end of the `edit_orders` page's rendering, just prior to the footer. |
-
-## Issued by `edit_orders_functions.php`
-
-These notifications are issued in `function` scope via `$zco_notifier`.
-
-| Notifier | Description |
-| ----- |  ----- |
-| [NOTIFY_ZEN_GET_TAX_DESCRIPTION_OVERRIDE](#zen-get-tax-description-override) | Issued at the start of_EO_'s `zen_get_tax_description` function, mimicking that given during the storefront version of the function. |
-| [NOTIFY_ZEN_GET_MULTIPLE_TAX_RATES_OVERRIDE](#zen-get-multiple-tax-rates-override) | Issued at the start of_EO_'s `zen_get_multiple_tax_rates` function, mimicking that given during the storefront version of the function. |
-| [EDIT_ORDERS_ADD_PRODUCT_STOCK_DECREMENT](#add-product-stock-decrement) | Issued at the start of `eo_add_product_to_order`, enabling a different stock-handler to manage any stock-decrement. |
-| [EDIT_ORDERS_ADD_PRODUCT](#add-product) | Issued just prior to `eo_add_product_to_order`'s return. |
-| [EDIT_ORDERS_REMOVE_PRODUCT_STOCK_DECREMENT](#remove-product-stock-decrement) | Issued at the start of `eo_remove_product_from_order`, enabling a different stock-handler to manage any 'return to stock'. |
-| [EDIT_ORDERS_REMOVE_PRODUCT](#remove-product) | Issued close to the end of `eo_remove_product_from_order`, just prior to removal from the "standard" database tables. |
-| [EO_UPDATE_DATABASE_ORDER_TOTALS_MAIN](#update-database-order-totals-main) | Issued by `eo_update_database_order_totals`, just prior to the loop that updates the order's totals. |
-| [EO_UPDATE_DATABASE_ORDER_TOTALS_ITEM](#update-database-order-totals-item) | Issued by `eo_update_database_order_totals`, once for each order-total to be written for the order. |
-| [EDIT_ORDERS_CHECKS_AND_WARNINGS](#checks-and-warnings) | Issued by `eo_checks_and_warnings`, giving an observer to add any additional checks and warnings. |
-
-## Issued by `editOrders.php`
-
-These notifications are issued in `function` scope via `$this`, so watching observers have access to the class' _public_ variables.
-
-| Notifier | Description |
-| ----- |  ----- |
-| [NOTIFY_EO_GET_ORDER_SHIPPING_TAX](#get-order-shipping-tax) | Issued at the start of the `calculateOrderShippingTax` method, allowing an observer to override the shipping tax _value_. |
-| [NOTIFY_EO_GET_ORDER_SHIPPING_TAX_RATE](#get-order-shipping-tax-rate) | Issued at the start of the `eoGetShippingTaxRate` method, allowing an observer to override the shipping tax _rate_. |
-| [NOTIFY_EO_REMOVE_SHIPPING_TAX](#remove-shipping-tax) | Issued at the start of the `removeTaxFromShippingCost` method, allowing an observer to override EO's normal processing. |
-| [NOTIFY_EO_GET_PRODUCTS_STOCK](#get-products-stock) | Issued at the start of the `getProductsStock` method, allowing an observer to supply the specified product's (including attributes) in-stock quantity. |
-
-## Detailed Descriptions
-The sections below document the variables supplied by each notification.
-
------
-
-### Issued by `edit_orders.php`
-
-
-#### Start Action Processing
-
-This notifier fires at the very beginning of _EO_'s processing, just prior to its start of `action` processing.
-
-A watching observer can inspect the contents of the `$_GET` and `$_POST` arrays to determine what to do next.
-
-#### Pre-Update Order
-
-This notifier fires during `update_order` processing, just prior to writing the updates to the order's base database record, in the `orders` table.  The observer has the opportunity to
-
-1. Make updates to the to-be-written `orders` table data.
-2. Deny the update.  If denied, it's the observer's responsibility to issue any `messageStack` message identifying why the update was denied.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Identifies the `orders_id` of the order being edited. |
-| $p2 | (r/w) Contains a reference to the 'simple' `$sql_data_array` to be written via `zen_db_perform` to the store's `orders` table. |
-| $p3 | (r/w) Contains a reference to the (boolean) `$allow_update` flag, initially set to `true`.  The observer sets this value to `(bool)false` if the order-update should be disallowed. |
-
-#### Pre-Update Products
-
-This notifier fires during `update_order` processing, just prior to the loop that adds each product to the order.  The observer can inspect and/or manipulate the `$_POST` data.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Identifies the `orders_id` of the order being edited. |
-
-#### Order Updated Success
-
-This notifier fires at the end of `update_order` processing, _if and only if_ the order was successfully updated.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Identifies the `orders_id` of the order being edited. |
-
-#### Order Updated
-
-This notifier **unconditionally** fires at the very end of `update_order` processing, just prior to the redirect.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order-object that represents the just-updated order. |
-
-#### Start Add Product
-
-This notifier fires at the beginning of the section that adds a product to the order, after gathering the quantity and any attributes.  The observer can inspect and/or modify the contents of the associated `$_POST` data.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the `orders_id` of the order to which the product is being added. |
-
-#### Product Added
-
-This notifier fires near the end of `add_prdct` processing, just prior to the status-history update and redirect.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order-object that represents the just-updated order. |
-
-#### Additional Address Rows
-
-##### EO Versions Prior to v4.6.0
-
-This notifier fires after the 'base' address rows are rendered, allowing an observer to supply additional rows associated with the three address elements (customer, billing, shipping).  I'm not proud of this one, and it's on the `deprecation` list!
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order-object that represents the order. |
-| $p2 | (r/w) Contains a reference to the `$additional_rows` string, which is _directly output_ to the screen. |
-
-##### EO Versions v4.6.0 and Later
-
-These notifiers fires after the 'base' address rows are rendered, allowing an observer to supply additional rows associated with a specific address elements (customer, billing, shipping).
-
-A watching observer adds its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'label' => label_text,  //-No trailing ':', that will be added by EO.
-    'value' => the associated form-field value
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description                                                  |
-| :-------------: | :----------------------------------------------------------- |
-|       $p1       | (r/o) Contains the 'base' order fields for the specific address-element, e.g. `$order->customer`, `$order->billing` or `$order->delivery`. |
-|       $p2       | (r/w) Contains a reference to the `$additional_rows` array, initialized to an empty array.  An observer provides the content-specific additions in the format described above. |
-
-#### Additional Contact Information
-
-This notifier fires after the 'base' contact information, e.g. telephone, email address, has been rendered, giving an observer the opportunity to supply additional data for the output.
-
-A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'label' => label_text,
-    'content' => the entry's content
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order-object that represents the order. |
-| $p2 | (r/w) Contains a reference to the `$additional_content_info` array, formatted as described above.  The value is initialized to an empty array. |
-
-#### Form Additional Inputs
-
-This notifier fires just prior to rendering the `update` button, enabling additional upper-form inputs to be supplied.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order-object that represents the order. |
-| $p2 | (r/w) Contains a reference to the `$additional_inputs` string, to which an observer can _append_ its additional inputs.  The value is initialized as an empty string. |
-
-#### Products Heading 1
-
-This notifier fires just prior to rendering the _first_ products' table heading, allowing an observer to insert the heading for 'leading' columns.
-
-A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'align' => $alignment,  // One of 'center', 'right' or 'left' (optional)
-    'text' => the heading text string
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (n/a) |
-| $p2 | (r/w) Contains a reference to the `$extra_headings` array, formatted as described above.  The value is initialized to `(bool)false`.  Observers should check that the `$p2` value is specifically `(bool)false` before initializing, since multiple observers might be injecting content! |
-
-#### Products Data 1
-
-This notifier fires just prior to rendering the _first_ products' table data, once per product in the order, allowing an observer to insert the data for 'leading' columns.
-
-A watching observer appends its additions to the second parameter (`$p2`, below) as arrays formatted as
-
-```
-array(
-    'align' => $alignment,  // One of 'center', 'right' or 'left' (optional)
-    'text' => the data's text string
-)
-```
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array that contains the `orders_products` values for the current product. |
-| $p2 | (r/w) Contains a reference to the `$extra_data` array, formatted as described above.  The value is initialized to `(bool)false`.  Observers should check that the `$p2` value is specifically `(bool)false` before initializing, since multiple observers might be injecting content! |
-
-#### Display Only Totals
-
-This notifier fires just prior to rendering the order's totals' block, enabling an observer to indicate that there are additional order-totals that should be considered _display-only_.  The observer returns a comma-separated string of order-total module names, e.g. `ot_balance_due, ot_payment_received` that, if found in the order, should be displayed but not enabled as inputs.
-
-**Note:** Other observers might have previously added _**their**_ display-only fields, so an observer should check to see if the `$p2`value is an empty string before _**appending**_ its updates.  If the value is not '', then a leading ', ' should be added.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (n/a) |
-| $p2 | (r/w) Contains a reference to the `$display_only_totals_list` string, initially set to an empty string. |
-
-#### Status History Display Init
-
-This notifier fires just prior to rendering the order's status-history table, giving an observer the opportunity to manipulate the table to re-arrange the order of each row's display and/or insert additional display fields.  The table's columns (left-to-right) will be displayed in the order specified in this table (first-to-last).
-
-Each table element is an associative array (keyed on the _field name_ in the `orders_status_history` table), containing an array with the following recognized elements:
-
-| Element 'name' | Description |
-| ----- | ----- |
-| `title` |	(Required) The title to be displayed in the table header for the data column.  Note that the 'title' can be blank, indicating that no title is associated with the database field and that the field is not displayed within the overall status table. |
-| `show_function` | (Optional) Identifies the name of the function to be called to display the database value.  The function takes either 1 (the database value) or 2 (the database value and the field name), dpending on the value of the `include_field_name` element. If this element is not supplied, the value present in the database for this field is simply displayed. |
-| `include_field_name` | (Optional) If a `show_function` is identified and this element is `(bool)true`, then the `show_function` takes two parameters, as identified above. |
-| `align` | (Optional) Identifies the alignment to be applied when rendering the element, one of: 'center', 'right' or 'left' (the default). |
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) The `orders_id` being displayed. |
-| $p2 | (r/w) Contains a reference to the `$table_elements` array, initially an array in the above format containing keys for the `date_added`, `customer_notified`, `orders_status_id`, `comments` and, if present in the database, `updated_by` fields. |
-
-#### Additional OSH Content
-
-This notifier fires just after rendering the **Comments** input field, enabling a watching observer to add additional status-history form fields.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) A copy of the current `$order` object. |
-| $p2 | (r/w) Contains a reference to the `$additional_osh_content` array, initialized as an empty array.  The observer can add additional HTML content to be output; each array entry is rendered as a separate row on the screen. |
-
-#### Additional JS
-
-This notifier fires at the very end of the `edit_orders` page's rendering, allowing an observer to include additional jQuery/javascript handlers for the page.  Each filenamed specified must exist in the site's `/admin/includes/javascript` sub-directory with a `.js` extension for inclusion.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (n/a) |
-| $p2 | (r/w) Contains a reference to the `$addl_js_files` string, initialized as an empty string.  The observer appends the `filename`(s) of additional `.js` files to be included as a comma-separated string.  Note that other observers might have previously included their additional files, so a leading ', ' should be included if the value is not empty when received. |
-
------
-
-### Issued by `\admin\includes\functions\extra_functions\edit_orders_functions.php`
-
-#### Zen Get Tax Description Override
-
-This notifier fires at the very start of EO's _possible_ inclusion of the `zen_get_tax_description` function, mimicking the notification fired by the storefront version of the function starting with zc156.  A watching observer can override the tax-description value returned.
-
-Globally available: `$db`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the function's inputs, as passed, in keys `class_id`, `country_id` and `zone_id`. |
-| $p2 | (r/w) Contains a reference to the `$tax_description` string, initialized as an empty string.  The observer sets this value to the tax-description string that is returned. |
-
-#### Zen Get Multiple Tax Rates Override
-
-This notifier fires at the very start of EO's _possible_ inclusion of the `zen_get_multiple_tax_rates` function, mimicking the notification fired by the storefront version of the function starting with zc156.  A watching observer can override the tax-rates' array returned.
-
-Globally available: `$db`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the function's inputs, as passed, in keys `class_id`, `country_id`,  `zone_id` and `tax_description`. |
-| $p2 | (r/w) Contains a reference to the `$rates_array` string, initialized as an empty string.  The observer sets this value to contain an _**array**_ of rates to be returned.  That value is an associative array, keyed by the `tax_description` with a value that represents the tax rate associated with the description (a value between 0 and 100). |
-
-#### Add Product Stock Decrement
-
-This notifier fires at the beginning of `eo_add_product_to_order`, giving an observer to override _EO_'s stock-decrement handling.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `product` array containing the current to-be-added product's information. |
-| $p2 | (r/w) Contains a reference to the `$doStockDecrement` boolean value, initialized to `true`.  If the observer has already handled the product's stock-decrement, it sets this value to `(bool)false` prior to the return. |
-
-#### Add Product
-
-This notifier fires at the end of `eo_add_product_to_order`, just prior to return, indicating that the product addition has completed.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the `order_id` (the order's numeric id), the `orders_products_id` and the `product` array containing the just added product's information. Starting with EO v4.5.5, the array also contains the `sql_data_array` just written to the database. |
-
-#### Remove Product Stock Decrement
-
-This notifier fires at the beginning of `eo_remove_product_from_order`, giving an observer to override _EO_'s _stock-increment_ handling.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `orders_products_id` (the removed product's numeric id). |
-| $p2 | (r/w) Contains a reference to the `$doStockDecrement` boolean value, initialized to `true`.  If the observer has already handled the product's stock-increment, it sets this value to `(bool)false` prior to the return. |
-
-#### Remove Product
-
-This notifier fires at the end of `eo_remove_product_from_order`, prior to removing the product from the "standard" database tables, indicating that the product removal has completed.  The observer has the opportunity to remove the product from any other database tables.
-
-Globally available: `$db`, `$order`, `$zco_notifier`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) An associative array containing the `order_id` (the order's numeric id) and the `orders_products_id` (the removed product's numeric id). |
-
-#### Update Database Totals Main
-
-This notifier fires by `eo_update_database_order_totals`, just prior to the loop that updates individual order totals in the database.  The observer can use this notification to perform any initialization it requires for that loop.
-
-Globally available: `$db`, `$order`, `$eo`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order's `orders_id` numeric value. |
-
-#### Update Database Totals Item
-
-This notifier fires by `eo_update_database_order_totals`, within the loop that records each order-total in the order.
-
-Globally available: `$db`, `$order`, `$eo`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) Contains the order's `orders_id` numeric value. |
-| $p2 | (r/w) A reference to the current to-be-written total's information to be written to the database. |
-
-#### Checks and Warnings
-
-This notifier fires by `eo_checks_and_warnings`, giving an observer to add their specific checks and warnings prior to editing the order.  Note that the observer has the opportunity to redirect to another page if the order cannot be edited.  Only the superglobal values, i.e. `$_GET` are available to determine the to-be-edited order!
-
-Globally available: `$db`, `$messageStack`.
-
-There are no other variables passed in this notification.
-
------
-
-### Issued by `\admin\includes\classes\editOrders.php`
-
-#### Get Order Shipping Tax
-
-This notifier fires at the very start of the `calculateOrderShippingTax` method, allowing a watching observer to override the shipping tax _value_ for the order.
-
-Globally available: `$order`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) A copy of the current `$order` object. |
-| $p2 | (r/w) Contains a reference to the `$shipping_tax` value, initialized as `(bool)false`.  The observer sets this value to the shipping tax value to be returned by the method. |
-| $p3 | (r/w) Contains a reference to the `$shipping_tax_rate` value, initialized as `(bool)false`.  The observer sets this value to the shipping tax-rate value to be recorded by the method. |
-
-#### Get Order Shipping Tax Rate
-
-This notifier fires at the very start of the `eoGetShippingTaxRate` method, allowing a watching observer to override the shipping tax _rate_ for the order.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) A copy of the current `$order` object. |
-| $p2 | (r/w) Contains a reference to the `$shipping_tax_rate` value, initialized as `(bool)false`.  The observer sets this value to the shipping tax rate (a value between 0 and 100) to be returned by the method. |
-
-#### Remove Shipping Tax
-
-This notifier fires at the very start of the `removeTaxFromShippingCost` method, allowing a watching observer to supply its custom processing, removing the shipping tax from the order's shipping cost.  The observer, if setting `$p2` to `(bool)true`, is expected to have removed the tax value from the order's `shipping_cost`, `tax` and `shipping_tax` variables (all present in `$p1->info`.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (n/a) |
-| $p2 | (r/2) Contains a reference to the current `$order` object. |
-| $p3 | (r/w) Contains a reference to the `$shipping_tax_processed` value, initialized as `(bool)false`.  The observer sets this value to `(bool)true` to indicate that it's handled the tax-removal. |
-
-#### Get Products Stock
-
-This notifier fires at the very start of the `getProductsStock` method, allowing a watching observer to supply the specified product's in-stock quantity.
-
-The following variables are passed with the notification:
-
-| Variable 'name' | Description |
-| :-----: | :------ |
-| $p1 | (r/o) A copy of the `$products_id` (a 'uprid'), for which the quantity should be returned. |
-| $p2 | (r/w) Contains a reference to the method's `$stock_quantity` value, returned by the method if `$p3` is other than `(bool)false` upon return from the notification. |
-| $p3 | (r/w) Contains a reference to the `$stock_handled` value, initialized as `(bool)false`.  The observer sets this value to `(bool)true` if it has supplied a 'stock_quantity' override. |
