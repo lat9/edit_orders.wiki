@@ -1,0 +1,14 @@
+The following configuration settings are provided by EO<sup>5</sup>, once installed, in `Configuration :: Edit Orders`:
+
+| Name                                             | Description                                                  |
+| ------------------------------------------------ | ------------------------------------------------------------ |
+| **Addresses, Display Order**                     | In what order, left-to-right, should *Edit Orders* display an order's addresses?  Choose **CSB** to display *Customer*, *Shipping* and then *Billing*; choose **CBS** to display *Customer*, *Billing* and then *Shipping*. |
+| **Strip tags from the shipping module name?**    | When enabled, HTML and PHP tags present in the title of a shipping  module are removed from the text displayed in the shipping dropdown  menu.<br>If partial or broken tags are present in the title it may  result in the removal of more text than expected. If this happens, you  will need to update the affected shipping module(s) or disable this  option. |
+| **Product Price Calculation — Method**           | Choose the *method* that "EO" uses to calculate product prices when an order is updated, one of:<br> **AutoSpecials**: Each product-price is re-calculated as if placing the order on the  storefront. If your products have attributes, this enables changes to a  product's attributes to automatically update the associated  product-price.<br>**Manual**: Each product-price is based on the ***admin-entered price\*** for the product.<br>**Choose**: The product-price calculation method varies on an order-by-order basis, via the "tick" of a checkbox.  The default method used  is defined by  the *Product Price Calculation — Default* setting. |
+| **Product Price Calculation — Default**          | If the product price-calculation method is **Choose**, what method should be used as the *default* method?  Either **AutoSpecials** or **Manual**. |
+| **Status-history Display Order**                 | Choose the way that *Edit Orders* displays an order's status-history records, either as-recorded (**Asc**) or most-recent first (**Desc**). |
+| **Status-update: Customer Notification Default** | Choose the default used for the radio-buttons that identify whether the  customer receives notification when a  comment is added to the order, either `Email`, `No Email` or `Hidden`. |
+| **Show Edit-Order Icon on Orders' Listing?**     | Should the edit-icon be shown for each order on the orders' listing?  Default: **Yes** |
+| **Edit Button Location on Sidebox**              | At which position(s) should the *Edit* button be displayed on the currently-selected order's sidebox display, relative to the order's information?  One of: `Both`, `Top Only`, `Bottom Only` or `Neither`. Default: **Both** |
+| **Debug Action Level**                           | When enabled when actions are performed by Edit Orders, additional debugging information is stored in a log file. |
+
