@@ -1,13 +1,17 @@
 _Edit Orders_ is easy to use; the interface looks similar to the _Customers :: Orders_ processing that is built into Zen Cart. Once the plugin is installed, navigate to _Customers->Orders_ and click the "Edit" button to view the editable details of the order.
 
-## Change an Address
-Once you've opened an order for editing, you can edit the customer, billing and/or shipping addresses as needed:
+On entry to the Edit Orders tool, you'll see a display similar to:
 
-1.  You must enter a valid country name (and state) registered in the store's Zen Cart database. Failure to do so may result in incorrect calculation of taxes and order totals, warnings in the Zen Cart debug logs or potentially more serious errors resulting in the display of a "blank page" or the inability to correctly load or edit the order.
-2.  Edit the phone number associated with the order as needed.
-3.  Edit the payment method as needed. If you edit the "CC number" associated with the order, _EO_ will sanitize that value in the database, removing portions of the value for PCI compliance.
-4.  To save the changes, click the "update" button.
-![image](https://github.com/lat9/edit_orders/assets/2685585/b2c2e7e8-3a58-4714-b515-8e09e8664069)
+![image](https://github.com/user-attachments/assets/c67549dc-8cfc-4c9e-b60a-26ddb205a8d8)
+
+From that initial display, you'll make all the edits for the order and, once you're finished, "Commit" the edited order to the database.
+
+## Change an Address
+Once you've opened an order for editing, you can edit the customer, billing and/or shipping addresses as needed by clicking the address' "Edit" button. When an address-edit button is clicked, a modal popup is displayed:
+
+|  |  |
+| ----- | ----- |
+| ![image](https://github.com/user-attachments/assets/51d52fc6-996e-4e0c-8cd3-d2b1d72408ea) | Fields' requirements and minimum lengths are imposed, just like a customer's edit of an address. If an address field is changed, that field's border will change to indicate the change.  Clicking the "Information" icon for a field will display a tooltip that identifies the field's value in the original order.<br><br>Once a change has been made, a "Save" button appears which saves the change(s) for future recording in the database.<br><br>The image to the left shows the EO<sup>5</sup> integration with [VAT4EU v4.0.0](https://www.zen-cart.com/downloads.php?do=file&id=2164). |
 
 ## Add a Product
 To add a product to the order, start by clicking the "Add Products" button near the center of the page and
