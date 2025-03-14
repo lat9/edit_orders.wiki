@@ -14,17 +14,19 @@ Once you've opened an order for editing, you can edit the customer, billing and/
 | ![image](https://github.com/user-attachments/assets/51d52fc6-996e-4e0c-8cd3-d2b1d72408ea) | Fields' requirements and minimum lengths are imposed, just like a customer's edit of an address. If an address field is changed, that field's border will change to indicate the change.  Clicking the "Information" icon for a field will display a tooltip that identifies the field's value in the original order.<br><br>Once a change has been made, a "Save" button appears which saves the change(s) for future recording in the database.<br><br>The image to the left shows the EO<sup>5</sup> integration with [VAT4EU v4.0.0](https://www.zen-cart.com/downloads.php?do=file&id=2164). |
 
 ## Add a Product
-To add a product to the order, start by clicking the "Add Products" button near the center of the page and
+To add a product to the order, start by clicking the "Add Product" button near the center of the page.  You'll be presented with a modal popup through which you'll select the base product to be added:
+![image](https://github.com/user-attachments/assets/05c673ad-2655-43e9-9b56-e76d94101a60)
 
-1.  Narrow down the list of products by either selecting a category from the list or entering a search term and pressing the "enter" key on your keyboard.
-2.  Choose a product from the list.
-3.  Choose any product options / attributes as needed.
-4.  Select quantity and pricing options.
-    1.  Enter the desired quantity. This field will be subject to the product's min / max configured settings. Inventory numbers will be adjusted for the selected product in the database.
-    2.  Choose whether to use any configured store specials or sales price for the product or to only use the full product price.
+You can
+1. Choose the product by entering its `products_id`.
+2. Searching for the product by its name or model number.
+3. Searching for the product by first choosing its "master" category.
 
-Once you've made your selections, click the "Add now" button.
-![image](https://github.com/lat9/edit_orders/assets/2685585/7affc887-bf11-485a-a1b4-2944d62bbb13)
+Once you've chosen the base product, you can edit the quantity to add and change its name and/or model number.  If pricing-editing is enabled, you can also edit the product's tax-rate and unit price.  If the product has attributes, those can be chosen at this time:
+
+![image](https://github.com/user-attachments/assets/c549a401-3c1c-4abf-a8c9-0f5938d1ae5f)
+
+Make your changes and click the "Add" button to stage that product for addition to the order.
 
 ## Update Product(s)
 You can update (edit) each product's quantity, name, model, price, one-time charges, tax-rate and product options.  When you're finished, click the "update" button to save your changes.
