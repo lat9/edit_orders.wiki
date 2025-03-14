@@ -1,8 +1,4 @@
-_Edit Orders_ is easy to use; the interface looks similar to the _Customers->Orders_ processing that is built into Zen Cart. Once the plugin is installed, navigate to _Customers->Orders_ and click the "edit" button to view the editable details of the order.
-
-Starting with v4.3.0 of _EO_, a checkbox input ("Reset totals prior to update?") appears next to the upper **update** button. Its default value is controlled by _Configuration->Edit Orders->Reset Totals on Update — Default_. If an order includes order-total modules (like _Group Pricing_) that affect both the order's total and tax values, you might need to tick that box to have _EO_ correctly calculate any updated order.
-
-**Note:** We do not recommend clicking "edit" on completed orders. When you edit an order, **all** order-totals are recalculated including tax, sub-total and total. Editing a completed order may result in undesired changes!
+_Edit Orders_ is easy to use; the interface looks similar to the _Customers :: Orders_ processing that is built into Zen Cart. Once the plugin is installed, navigate to _Customers->Orders_ and click the "Edit" button to view the editable details of the order.
 
 ## Change an Address
 Once you've opened an order for editing, you can edit the customer, billing and/or shipping addresses as needed:
