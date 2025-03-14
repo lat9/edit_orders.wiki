@@ -27,9 +27,7 @@ public function __construct()
 You can refer to the `ot_misc_cost.php` and `ot_onetime_discount.php` order totals that are part of the Edit Orders distribution as well as [`ot_priority_handling`](https://github.com/lat9/priority_handling), v2.0.0 or later, for examples of the usage.
 
 ## Local Sales Tax
-_Edit Orders_ has been validated with _Local Sales Tax_ v2.3.5 or newer installed; previous versions are not supported. To integrate the two plugins, you'll need to copy the file `/includes/functions/extra_functions/functions_local_sales_taxes.php` to `/YOUR_ADMIN/includes/functions/extra_functions/functions_local_sales_taxes.php` for that order-total module to "find" the functions it needs!
-
-**Note:** The tax rate shown next to individual products reflects _only_ the Zen Cart configured tax rate. It does not include any tax rates defined by _Local Sales Tax_. The sales tax rate cannot be adjusted by _Edit Orders_ for the Local Sales Taxes module.
+_Edit Orders_ has been validated with _Local Sales Tax_ v3.0.0 or later; previous versions are not supported.
 
 ## Other Modules (Troubleshooting)
 Because _Edit Orders_ loads the same order-total modules as the storefront checkout process, all enabled modules must be able to be loaded and processed from the store's Zen Cart admin-console. Because Zen Cart traditionally does not use those modules during admin-level processing, many 3rd-party order-total modules were designed without the authors taking this into consideration.
