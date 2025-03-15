@@ -4,14 +4,14 @@ Starting with _EO_ v4.4.0, any tax on shipping is handled as a separate task. Th
 2.  An order "update" from that form.
 3.  Adding a product to the order.
 
-A primary element of the tax-handling update is the definition of a field in the database's `orders` table (`shipping_tax_rate`), in which _EO_ initializes and/or saves the order's current shipping tax-rate.  When a store updates its version of _EO_ to v4.4.0 or later, the plugin's admin-level initialization creates that field in the database. That field's value defaults to `null`, indicating that no separate shipping tax-rate has yet been stored for the order.
+A primary element of the tax-handling update is the definition of a field in the database's `orders` table (`shipping_tax_rate`), in which _EO_ initializes and/or saves the order's current shipping tax-rate.  When a store updates its version of _EO_ to v4.4.0 or later, the plugin's admin-level initialization creates that field in the database, if not already present. That field's value defaults to `null`, indicating that no separate shipping tax-rate has yet been stored for the order.
 
 ## Shipping Cost Overrides
 
 While an admin has full control over the order's `shipping_tax_rate`, the order's _shipping cost_ might be changed to 0.00 depending on the store's other configuration settings and/or products present in the order.  This change will not result in the order's `shipping_tax_rate` being changed.
 
 1. If the order is updated to include all virtual products, the order's shipping cost is 0.
-2. If the store's configuration for _**Modules->Order Total->Shipping**_ (i.e. `ot_shipping.php`) identifies that orders over a certain value receive free shipping and the order-update or product addition result in a qualifying order, the order's shipping cost is 0.
+2. If the store's configuration for _**Modules :: Order Total :: Shipping**_ (i.e. `ot_shipping.php`) identifies that orders over a certain value receive free shipping and the order-update or product addition result in a qualifying order, the order's shipping cost is 0.
 
 **Note:** These processes cannot be overridden.
 
