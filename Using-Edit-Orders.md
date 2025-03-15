@@ -13,6 +13,25 @@ Once you've opened an order for editing, you can edit the customer, billing and/
 | ----- | ----- |
 | ![image](https://github.com/user-attachments/assets/51d52fc6-996e-4e0c-8cd3-d2b1d72408ea) | Fields' requirements and minimum lengths are imposed, just like a customer's edit of an address. If an address field is changed, that field's border will change to indicate the change.  Clicking the "Information" icon for a field will display a tooltip that identifies the field's value in the original order.<br><br>Once a change has been made, a "Save" button appears which saves the change(s) for future recording in the database.<br><br>The image to the left shows the EO<sup>5</sup> integration with [VAT4EU v4.0.0](https://www.zen-cart.com/downloads.php?do=file&id=2164). |
 
+## Additional Information
+Click on the "Additional Information" heading to toggle the view of that information. Most of information shown in the details is display-only, but you can change the "Payment Method" text &mdash; for instance, to note the check number used to pay the order.  If the order was paid via credit-card, the obfuscated credit-card information displays in this section.
+
+![image](https://github.com/user-attachments/assets/adcb20fc-75d6-4528-a7b9-f9dbffd5a052)
+
+## Order-Update Information
+This section has two roles:
+1. Displays (or allows change) of EO's product-pricing method; see [Configuration Settings](../Configuration-Settings.md) for additional details.
+2. If changes are made to the order, displays an "Update" button that you'll use to review and then commit the changes to the order. 
+![image](https://github.com/user-attachments/assets/cd2f8d94-b37a-4fb1-bb5f-886f3f9574a4)
+
+Clicking the "Update" button displays a modal that identifies all changes staged for the order. Click the "Commit Changes" button to (er) commit those changes to the order.
+
+It's at this time that the order's database elements are updated. A status-history record (hidden from the customer's view) is also written to provide a record of the changes made to the order. 
+
+![image](https://github.com/user-attachments/assets/0df1769b-0fbc-45c9-8d0d-89f95b11e3cf)
+
+
+
 ## Update (or Remove) a Product
 To edit an ordered (or added) product's quantity, name, model, price, one-time charges, tax-rate and/or product options (or to remove the product from the order), click the "Edit" button associated with the product.  You'll see a screen similar to the following:
 
