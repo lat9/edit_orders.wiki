@@ -1,4 +1,4 @@
-_Edit Orders_ is easy to use; the interface looks similar to the _Customers :: Orders_ processing that is built into Zen Cart. Once the plugin is installed, navigate to _Customers->Orders_ and click the "Edit" button to view the editable details of the order.
+_Edit Orders_ is easy to use; the interface looks similar to the _Customers :: Orders_ processing that is built into Zen Cart. Once the plugin is installed, navigate to _Customers :: Orders_ and click the "Edit" button to view the editable details of the order.
 
 On entry to the Edit Orders tool, you'll see a display similar to:
 
@@ -13,8 +13,21 @@ Once you've opened an order for editing, you can edit the customer, billing and/
 | ----- | ----- |
 | ![image](https://github.com/user-attachments/assets/51d52fc6-996e-4e0c-8cd3-d2b1d72408ea) | Fields' requirements and minimum lengths are imposed, just like a customer's edit of an address. If an address field is changed, that field's border will change to indicate the change.  Clicking the "Information" icon for a field will display a tooltip that identifies the field's value in the original order.<br><br>Once a change has been made, a "Save" button appears which saves the change(s) for future recording in the database.<br><br>The image to the left shows the EO<sup>5</sup> integration with [VAT4EU v4.0.0](https://www.zen-cart.com/downloads.php?do=file&id=2164). |
 
+## Update (or Remove) a Product
+To edit an ordered (or added) product's quantity, name, model, price, one-time charges, tax-rate and/or product options (or to remove the product from the order), click the "Edit" button associated with the product.  You'll see a screen similar to the following:
+
+![image](https://github.com/user-attachments/assets/8f296031-6cae-4778-82d0-6d03f3669b92)
+
+You'll see the product's "Original Order" information in the left-side pane and can update that information in the right-side pane. Make your changes and click the "Update" button to stage those updates to the order.
+
+Note:
+1. To remove a product from the order, change its **Qty** to 0.
+2. A product's Unit Price, Tax and One-Time Charges can be edited only if price-editing is allowed.
+3. Changing a product's attributes results in the original product-variant's removal from the cart and the new variant being added.
+
 ## Add a Product
 To add a product to the order, start by clicking the "Add Product" button near the center of the page.  You'll be presented with a modal popup through which you'll select the base product to be added:
+
 ![image](https://github.com/user-attachments/assets/05c673ad-2655-43e9-9b56-e76d94101a60)
 
 You can
@@ -22,15 +35,12 @@ You can
 2. Searching for the product by its name or model number.
 3. Searching for the product by first choosing its "master" category.
 
-Once you've chosen the base product, you can edit the quantity to add and change its name and/or model number.  If pricing-editing is enabled, you can also edit the product's tax-rate and unit price.  If the product has attributes, those can be chosen at this time:
+Once you've chosen the base product, you can edit the quantity to add and change its name and/or model number.  If pricing-editing is allowed, you can also edit the product's tax-rate and unit price.  If the product has attributes, those can be chosen at this time:
 
 ![image](https://github.com/user-attachments/assets/c549a401-3c1c-4abf-a8c9-0f5938d1ae5f)
 
 Make your changes and click the "Add" button to stage that product for addition to the order.
 
-## Update Product(s)
-You can update (edit) each product's quantity, name, model, price, one-time charges, tax-rate and product options.  When you're finished, click the "update" button to save your changes.
-![image](https://github.com/lat9/edit_orders/assets/2685585/c697a2c7-5fe0-4c2e-82b6-e8a82d602707)
 
 ## Change Order-Totals
 Price calculations for order-totals are processed by the order-total modules directly and not _Edit Orders_. This helps prevent math errors and ensure consistency. Not all 3rd party order-total modules were written with the capability to be loaded and run against an order from the Zen Cart admin interface.
