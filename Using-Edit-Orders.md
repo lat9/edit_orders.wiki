@@ -60,39 +60,36 @@ Once you've chosen the base product, you can edit the quantity to add and change
 
 Make your changes and click the "Add" button to stage that product for addition to the order.
 
-
-## Change Order-Totals
-Price calculations for order-totals are processed by the order-total modules directly and not _Edit Orders_. This helps prevent math errors and ensure consistency. Not all 3rd party order-total modules were written with the capability to be loaded and run against an order from the Zen Cart admin interface.
+## Order-Totals' Changes
+Price calculations for _the majority of_ order-totals are processed by the order-total modules directly and not _Edit Orders_. This helps prevent math errors and ensure consistency. Not all 3rd party order-total modules were written with the capability to be loaded and run against an order from the Zen Cart admin interface.
 
 Many of the common order-total modules are automatically calculated for the order based upon store settings and information present in the order. Automatically calculated order-totals such as ot\_tax, ot\_loworderfee, ot\_subtotal and ot\_total **_cannot be edited or removed_** from an order.
 
 ### Add an Order-Total
+To add an order-total to the active order's calculations, choose the to-be-added order-total from the drop-down list and click the associated "Add" button:
 
-To add an order-total to the active order's calculations:
+![image](https://github.com/user-attachments/assets/31e654f2-234c-4395-9772-3bebb489095f)
 
-1.  Select the order-total module to be added; if you select `shipping`, you need to also choose a specific shipping-module name.
-2.  Enter the textual name that is displayed to the customer (and admins) when viewing the to-be-updated order — note that some order-total modules will automatically change this name!
-3.  Add the desired order-total cost. Note that while _Gift Certificates and Vouchers_ costs can be entered as either a positive or negative value, the value is displayed as a negative number after the order is updated.
-4.  Click the "update" button to save the changes.
+A modal popup appears through which you can configure the order-total's addition to the order. Note that the information you can enter depends on the order-total itself, not EO!
 
 ### Remove an Order-Total
-
-To remove an order-total from the active order's calculations:
-
-1.  Clear the order-total "name" and cost fields.
-2.  Click the "update" button to save the changes.
+To remove an order-total from the active order's calculations, click the "Edit" button associated with the order-total to view a modal popup containing the order-total's current setting(s).  The total's removal from the order depends on the order-total itself; some totals are removed by changing their value to 0 while others are removed via drop-down selection.
 
 ### Update an Order-Total
-To update an order-total for the active order's calculations:
+#### Update Shipping
+To update the order's shipping, click the "Edit" button associated with the shipping order-total.  You'll see a modal popup similar to:
 
-1.  If you are editing the _Shipping_ order-total (ot_shipping), you can change the shipping-module by selecting the desired module from the drop-down list.
-2.  Update the order-total's name as displayed to the customer, noting that some order-total modules automatically update the name.
-3.  Update the order-total's cost to reflect the desired amount.
-4.  Click the "update" button to save the changes.
+![image](https://github.com/user-attachments/assets/6918fca1-db43-42bc-9ed0-a9ebac1e83c9)
 
-**Note:** Prices are displayed with or without tax based upon the _storefront_ settings not the admin settings, in an attempt to emulate the environment in which the order-totals are calculated. Most of the order-total modules are designed to run from the storefront only. Refer to the Zen Cart configuration setting `DISPLAY_PRICE_WITH_TAX`.
-![image](https://github.com/lat9/edit_orders/assets/2685585/a2dbf487-02ac-4d09-b07d-46b44ad9fb7e)
+Make any changes and click the "Update" button to stage those changes for the order.
 
-## Change Status
-To change an order's status and/or add a comment to the order, follow the procedure you use within the built-in _Customers :: Orders_ processing and click the "update" button to apply the changes to the order.
-![image](https://github.com/lat9/edit_orders/assets/2685585/d9b66e79-df9d-45eb-92d0-2949498412e4)
+#### Update a Non-Shipping Order-Total
+To update any other type of order-total, click the "Edit" button associated with the order-total.  If there's no "Edit" button, the order-total entry is not editable!
+
+## Add a Comment and/or Change the Order's Status
+To change an order's status and/or add a comment to the order, click the "New Comment" button.  You'll see a modal popup similar to the following, which shows the integration of [Ty Package Tracker](https://www.zen-cart.com/downloads.php?do=file&id=75), v5.0.0 with EO<sup>5</sup>.
+
+![image](https://github.com/user-attachments/assets/2de9dc48-0be7-450f-a807-6b8f665489f8)
+
+Make your changes and click the "Save" button.  The comment and any order-status change is staged for update, waiting for the updated order to be committed to the database. Any comment added is recorded as a separate status-history record from that automatically added by EO.
+
