@@ -16,6 +16,7 @@ Edit Order's admin-level observer "watches" for the following notifications, ena
 | NOTIFY_ORDER_CART_ADD_PRODUCT_LIST<sup>2</sup> | order.php | Enables EO to override products' pricing during an order's update. |
 | NOTIFY_ORDER_CART_EXTERNAL_TAX_RATE_LOOKUP<sup>2</sup> | order.php | Enables EO to override products' tax-rates and descriptions during an order's update. |
 | NOTIFY_ORDER_CART_FINISHED<sup>2</sup> | order.php | Enables EO to set the overall order's weight during an order's update. |
+| NOTIFY_ORDER_QUERY_ADD_PRODUCT<sup>2</sup> | order.php | Enables EO to set each product's `master_categories_id` during order reconstruction. |
 
 Notes:
 
